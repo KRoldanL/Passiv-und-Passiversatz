@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passiv: Ersatzformen – Übung 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FDF7F0;
+    --ink:#1f1a1c;
+    --pink:#E31C82;
+    --pink-deep:#B8146a;
+    --yellow:#FCE38A;
+    --green:#3AA65C;
+    --red:#D64545;
+    --line:#e8ddd6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(0,0,0,0.05) 1px, transparent 0);
+    background-size: 22px 22px;
+    color:var(--ink);
+    font-family:'Nunito', sans-serif;
+    padding: 28px 16px 60px;
+  }
+  .sheet{
+    max-width: 760px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .spine{
+    position:absolute;
+    left:-28px; top:-20px; bottom:-20px;
+    width:14px;
+    background:var(--pink);
+    border-radius: 10px;
+    display:none;
+  }
+  @media(min-width:820px){ .spine{ display:block; } }
+  header{
+    margin-bottom: 22px;
+  }
+  .eyebrow{
+    font-family:'Caveat', cursive;
+    font-size: 1.3rem;
+    color: var(--pink-deep);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow svg{width:20px;height:20px;}
+  h1{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    margin: 4px 0 6px;
+    line-height:1.1;
+  }
+  .tag{
+    display:inline-block;
+    background: var(--yellow);
+    color:#3a2f00;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:0.85rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    transform: rotate(-1.5deg);
+  }
+  .instructions{
+    background:#fff;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin: 18px 0 26px;
+    font-size: 1rem;
+    line-height:1.5;
+  }
+  .instructions b{ color: var(--pink-deep); }
+  .item{
+    background:#fff;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .item.correct{ border-color: var(--green); box-shadow: 0 0 0 3px rgba(58,166,92,0.12); }
+  .item.wrong{ border-color: var(--red); box-shadow: 0 0 0 3px rgba(214,69,69,0.10); }
+  .prompt{
+    font-size: 1.05rem;
+    font-weight:700;
+    margin-bottom: 10px;
+    display:flex;
+    gap:10px;
+  }
+  .num{
+    font-family:'Baloo 2', sans-serif;
+    color: var(--pink);
+    flex-shrink:0;
+  }
+  input[type="text"]{
+    width:100%;
+    font-family:'Nunito', sans-serif;
+    font-size: 1rem;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--line);
+    outline:none;
+    background: #FFFCF8;
+  }
+  input[type="text"]:focus{ border-color: var(--pink); }
+  .row{ display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; align-items:center; }
+  button.check{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    background: var(--pink);
+    color:#fff;
+    border:none;
+    padding: 8px 18px;
+    border-radius: 999px;
+    cursor:pointer;
+    transition: transform .15s ease, background .15s ease;
+  }
+  button.check:hover{ background: var(--pink-deep); transform: translateY(-1px); }
+  .feedback{
+    font-size: 0.95rem;
+    margin-top: 8px;
+    display:none;
+  }
+  .feedback.show{ display:block; }
+  .feedback .label{ font-weight:700; font-family:'Baloo 2', sans-serif; font-size:0.85rem; }
+  .feedback.ok .label{ color: var(--green); }
+  .feedback.no .label{ color: var(--red); }
+  .answer{
+    margin-top: 4px;
+    font-style: italic;
+  }
+  footer{
+    margin-top: 30px;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  #score{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    background:#fff;
+    border:2px solid var(--line);
+    padding: 8px 16px;
+    border-radius: 999px;
+  }
+  button.checkall{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:1rem;
+    background: var(--ink);
+    color:#fff;
+    border:none;
+    padding: 12px 26px;
+    border-radius: 999px;
+    cursor:pointer;
+  }
+  button.checkall:hover{ background:#3a3033; }
+  .star{ position:absolute; opacity:0.5; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="spine"></div>
+  <header>
+    <div class="eyebrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg>
+      Passiv · Ersatzformen
+    </div>
+    <h1>Adjektive mit -bar/-lich</h1>
+    <span class="tag">Forme die Sätze in Passivsätze mit können um</span>
+  </header>
+
+  <div class="instructions">
+    Wandle jeden Satz mit einem Adjektiv auf <b>-bar</b> oder <b>-lich</b> in einen <b>Passivsatz mit können</b> um.<br>
+    Beispiel: <i>Fehler sind manchmal nicht vermeidbar.</i> → <i>Fehler können manchmal nicht vermieden werden.</i>
+  </div>
+
+  <div id="items"></div>
+
+  <footer>
+    <button class="checkall" onclick="checkAll()">Alle Antworten prüfen</button>
+    <div id="score">0 / 5 richtig</div>
+  </footer>
+</div>
+
+<script>
+const data = [
+  { text: "Manche Thesen sind nicht so leicht verständlich.",
+    answers: ["manche thesen können nicht so leicht verstanden werden"] },
+  { text: "Das Mikroskop ist nicht reparierbar.",
+    answers: ["das mikroskop kann nicht repariert werden"] },
+  { text: "Reagenzgläser sind leicht zerbrechlich.",
+    answers: ["reagenzgläser können leicht zerbrochen werden"] },
+  { text: "Viele Fragen sind noch nicht beantwortbar.",
+    answers: ["viele fragen können noch nicht beantwortet werden"] },
+  { text: "Das Verhalten der Testpersonen ist unerklärlich.",
+    answers: ["das verhalten der testpersonen kann nicht erklärt werden"] },
+];
+
+const container = document.getElementById('items');
+data.forEach((d, i) => {
+  const div = document.createElement('div');
+  div.className = 'item';
+  div.id = 'item-' + i;
+  div.innerHTML = `
+    <div class="prompt"><span class="num">${i+2}.</span><span>${d.text}</span></div>
+    <input type="text" id="input-${i}" placeholder="Schreib deinen Passivsatz hier...">
+    <div class="row">
+      <button class="check" onclick="checkOne(${i})">Prüfen</button>
+    </div>
+    <div class="feedback" id="feedback-${i}"></div>
+  `;
+  container.appendChild(div);
+});
+
+function normalize(s){
+  return s.toLowerCase()
+    .replace(/[.,!?]/g,'')
+    .replace(/ß/g,'ss')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+
+function checkOne(i){
+  const val = document.getElementById('input-'+i).value;
+  const norm = normalize(val);
+  const item = document.getElementById('item-'+i);
+  const fb = document.getElementById('feedback-'+i);
+  const correct = data[i].answers.some(a => normalize(a) === norm);
+  fb.classList.add('show');
+  item.classList.remove('correct','wrong');
+  if(correct){
+    item.classList.add('correct');
+    fb.className = 'feedback show ok';
+    fb.innerHTML = `<div class="label">✓ Richtig!</div>`;
+  } else {
+    item.classList.add('wrong');
+    fb.className = 'feedback show no';
+    fb.innerHTML = `<div class="label">Nicht ganz.</div><div class="answer">Musterlösung: ${data[i].answers[0]}</div>`;
+  }
+  updateScore();
+}
+
+function checkAll(){
+  data.forEach((d,i) => checkOne(i));
+}
+
+function updateScore(){
+  let correct = 0;
+  data.forEach((d,i) => {
+    if(document.getElementById('item-'+i).classList.contains('correct')) correct++;
+  });
+  document.getElementById('score').textContent = `${correct} / ${data.length} richtig`;
+}
+</script>
+</body>
+</html>
