@@ -1,0 +1,414 @@
+<style>
+  :root {
+    --paper: #f6f3ec;
+    --ink: #24303a;
+    --ink-soft: #5b6672;
+    --rule: #d8d0bd;
+    --accent: #8a3324;
+    --accent-soft: #c9a04f;
+    --ok: #3c6e47;
+    --field-bg: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    line-height: 1.5;
+  }
+
+  .sheet {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 28px 90px;
+  }
+
+  .masthead {
+    border-bottom: 3px double var(--rule);
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+  }
+
+  .eyebrow {
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    font-size: 26px;
+    margin: 6px 0 14px;
+    font-weight: 600;
+  }
+
+  .idrow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+  }
+
+  .idfield label {
+    display: block;
+    color: var(--ink-soft);
+    margin-bottom: 3px;
+  }
+
+  .idfield input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--ink);
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    padding: 3px 2px;
+    color: var(--ink);
+  }
+  .idfield input:focus { outline: none; border-bottom: 2px solid var(--accent); }
+
+  .score-badge {
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  section.task {
+    margin: 30px 0;
+    padding-top: 4px;
+  }
+
+  .task-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+  }
+
+  .task-num {
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+
+  .task-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .task-instr {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 0 0 12px;
+    font-style: italic;
+  }
+
+  .example {
+    background: #efe9d8;
+    border-left: 3px solid var(--accent-soft);
+    padding: 8px 12px;
+    font-size: 14px;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+
+  .item {
+    margin: 12px 0;
+  }
+
+  .item-prompt {
+    font-size: 15px;
+    margin-bottom: 5px;
+  }
+
+  .item input[type="text"] {
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px solid var(--ink-soft);
+    background: var(--field-bg);
+    font-family: inherit;
+    font-size: 15px;
+    padding: 6px 8px;
+    color: var(--ink);
+  }
+  .item input[type="text"]:focus {
+    outline: none;
+    border-bottom: 2px solid var(--accent);
+    background: #fffdf7;
+  }
+
+  .mc-item {
+    margin: 14px 0;
+    font-size: 15px;
+  }
+
+  .mc-sentence { margin-bottom: 6px; }
+
+  .mc-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 14px;
+  }
+
+  .mc-options label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+  }
+  .mc-options input { accent-color: var(--accent); }
+  .mc-options label:has(input:checked) {
+    border-color: var(--accent-soft);
+    background: #efe9d8;
+  }
+
+  .cloze-text {
+    font-size: 15px;
+    background: #fffdf7;
+    border: 1px solid var(--rule);
+    padding: 16px 18px;
+    border-radius: 4px;
+  }
+  .cloze-text p { margin: 0 0 12px; }
+  .cloze-text input {
+    display: inline-block;
+    width: 190px;
+    max-width: 60vw;
+    border: none;
+    border-bottom: 1.5px solid var(--ink-soft);
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    padding: 2px 4px;
+    color: var(--accent);
+  }
+  .cloze-text input:focus { outline: none; border-bottom: 2px solid var(--accent); }
+  .cloze-num {
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .cloze-text em {
+    font-style: normal;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .cloze-text input { width: auto; display: inline-block; }
+
+  .bar {
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(to top, var(--paper) 70%, transparent);
+    padding: 16px 0 6px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 30px;
+  }
+
+  button {
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    padding: 10px 16px;
+    border-radius: 4px;
+    border: 1.5px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    cursor: pointer;
+  }
+  button.secondary {
+    background: transparent;
+    color: var(--ink);
+  }
+  button:hover { opacity: 0.85; }
+  button:active { transform: translateY(1px); }
+
+  .status {
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    color: var(--ok);
+    min-height: 16px;
+  }
+</style>
+
+<div class="sheet">
+  <div class="masthead">
+    <div class="eyebrow">Grammatiktest &middot; Deutsch als Fremdsprache</div>
+    <h1>Passiv und Passiversatzformen</h1>
+    <div class="idrow">
+      <div class="idfield"><label>Name</label><input type="text" id="stu_name" placeholder="Vor- und Nachname"></div>
+      <div class="idfield"><label>Klasse</label><input type="text" id="stu_class" placeholder="z. B. 10B"></div>
+      <div class="idfield"><label>Datum</label><input type="text" id="stu_date" placeholder="TT.MM.JJJJ"></div>
+      <div class="idfield"><span class="score-badge">Punkte: ____ / 45</span></div>
+    </div>
+  </div>
+
+  <section class="task">
+    <div class="task-head"><span class="task-num">01</span><h2 class="task-title">Aufgabe 1 &ndash; Vorgangspassiv</h2></div>
+    <p class="task-instr">Forme die Aktivsätze ins Passiv um. Achte auf die richtige Zeitform.</p>
+    <div class="example">Beispiel: Die Forscher untersuchen das neue Medikament.<br>&rarr; Das neue Medikament wird von den Forschern untersucht.</div>
+
+    <div class="item"><div class="item-prompt">1. Wissenschaftler entwickeln jedes Jahr neue Technologien.</div><input type="text" id="t1_1" placeholder="&rarr; …"></div>
+    <div class="item"><div class="item-prompt">2. Die Universität eröffnete 2018 ein modernes Forschungslabor.</div><input type="text" id="t1_2" placeholder="&rarr; …"></div>
+    <div class="item"><div class="item-prompt">3. Die Schülerinnen führen morgen ein Experiment durch.</div><input type="text" id="t1_3" placeholder="&rarr; …"></div>
+    <div class="item"><div class="item-prompt">4. Man hat die Ergebnisse gestern veröffentlicht.</div><input type="text" id="t1_4" placeholder="&rarr; …"></div>
+  </section>
+
+  <section class="task">
+    <div class="task-head"><span class="task-num">02</span><h2 class="task-title">Aufgabe 2 &ndash; Passiv mit Modalverben</h2></div>
+    <p class="task-instr">Forme die Sätze ins Passiv um.</p>
+    <div class="example">Beispiel: Wissenschaftler müssen Kinder früh an die Wissenschaft heranführen.<br>&rarr; Die Kinder müssen früh an die Wissenschaft herangeführt werden.</div>
+
+    <div class="item"><div class="item-prompt">1. Die Schülerinnen müssen die Versuchsergebnisse genau dokumentieren.</div><input type="text" id="t2_1" placeholder="&rarr; …"></div>
+    <div class="item"><div class="item-prompt">2. Man darf die Ergebnisse nicht ohne Beweise veröffentlichen.</div><input type="text" id="t2_2" placeholder="&rarr; …"></div>
+    <div class="item"><div class="item-prompt">3. Die Forscher sollen die Daten noch einmal überprüfen.</div><input type="text" id="t2_3" placeholder="&rarr; …"></div>
+  </section>
+
+  <section class="task">
+    <div class="task-head"><span class="task-num">03</span><h2 class="task-title">Aufgabe 3 &ndash; Passiversatzform: „sein + zu + Infinitiv“</h2></div>
+    <p class="task-instr">Formuliere die Sätze mit sein + zu + Infinitiv um.</p>
+    <div class="example">Beispiel: Die Aufgabe kann leicht gelöst werden.<br>&rarr; Die Aufgabe ist leicht zu lösen.</div>
+
+    <div class="item"><div class="item-prompt">1. Die Ergebnisse müssen sorgfältig analysiert werden.</div><input type="text" id="t3_1" placeholder="&rarr; …"></div>
+    <div class="item"><div class="item-prompt">2. Die Daten können im Internet gefunden werden.</div><input type="text" id="t3_2" placeholder="&rarr; …"></div>
+    <div class="item"><div class="item-prompt">3. Die Versuchsergebnisse müssen bis Freitag überprüft werden.</div><input type="text" id="t3_3" placeholder="&rarr; …"></div>
+    <div class="item"><div class="item-prompt">4. Dieser komplizierte Text kann nicht leicht verstanden werden.</div><input type="text" id="t3_4" placeholder="&rarr; …"></div>
+  </section>
+
+  <section class="task">
+    <div class="task-head"><span class="task-num">04</span><h2 class="task-title">Aufgabe 4 &ndash; Passiversatzformen</h2></div>
+    <p class="task-instr">Formuliere die Sätze mit einer passenden Passiversatzform um. Verwende sich lassen + Infinitiv oder ein Adjektiv auf -bar.</p>
+
+    <div class="item"><div class="item-prompt">1. Das Problem kann leicht gelöst werden.</div><input type="text" id="t4_1" placeholder="Das Problem …"></div>
+    <div class="item"><div class="item-prompt">2. Die Ergebnisse können miteinander verglichen werden.</div><input type="text" id="t4_2" placeholder="Die Ergebnisse …"></div>
+    <div class="item"><div class="item-prompt">3. Die Tür kann nicht geöffnet werden.</div><input type="text" id="t4_3" placeholder="Die Tür …"></div>
+  </section>
+
+  <section class="task">
+    <div class="task-head"><span class="task-num">05</span><h2 class="task-title">Aufgabe 5 &ndash; Welche Form passt?</h2></div>
+    <p class="task-instr">Markiere die richtige Alternative.</p>
+
+    <div class="mc-item"><div class="mc-sentence">1. Die Ergebnisse __________ morgen veröffentlicht.</div>
+      <div class="mc-options">
+        <label><input type="radio" name="t5_1" value="a"> a) sind zu</label>
+        <label><input type="radio" name="t5_1" value="b"> b) werden</label>
+        <label><input type="radio" name="t5_1" value="c"> c) lassen sich</label>
+      </div></div>
+
+    <div class="mc-item"><div class="mc-sentence">2. Diese Aufgabe __________ problemlos lösen.</div>
+      <div class="mc-options">
+        <label><input type="radio" name="t5_2" value="a"> a) ist zu</label>
+        <label><input type="radio" name="t5_2" value="b"> b) wird zu</label>
+        <label><input type="radio" name="t5_2" value="c"> c) ist sich zu</label>
+      </div></div>
+
+    <div class="mc-item"><div class="mc-sentence">3. Das neue Verfahren __________ sehr einfach anwenden.</div>
+      <div class="mc-options">
+        <label><input type="radio" name="t5_3" value="a"> a) ist sich</label>
+        <label><input type="radio" name="t5_3" value="b"> b) lässt sich</label>
+        <label><input type="radio" name="t5_3" value="c"> c) wird sich</label>
+      </div></div>
+
+    <div class="mc-item"><div class="mc-sentence">4. Die Ergebnisse __________ noch einmal überprüft werden.</div>
+      <div class="mc-options">
+        <label><input type="radio" name="t5_4" value="a"> a) müssen</label>
+        <label><input type="radio" name="t5_4" value="b"> b) lassen</label>
+        <label><input type="radio" name="t5_4" value="c"> c) sind</label>
+      </div></div>
+
+    <div class="mc-item"><div class="mc-sentence">5. Das Experiment __________ nicht wiederholen.</div>
+      <div class="mc-options">
+        <label><input type="radio" name="t5_5" value="a"> a) lässt sich</label>
+        <label><input type="radio" name="t5_5" value="b"> b) wird sich</label>
+        <label><input type="radio" name="t5_5" value="c"> c) ist sich</label>
+      </div></div>
+
+    <div class="mc-item"><div class="mc-sentence">6. Die Daten __________ bis morgen ausgewertet werden.</div>
+      <div class="mc-options">
+        <label><input type="radio" name="t5_6" value="a"> a) sind zu</label>
+        <label><input type="radio" name="t5_6" value="b"> b) lassen sich</label>
+        <label><input type="radio" name="t5_6" value="c"> c) werden sich</label>
+      </div></div>
+
+    <div class="mc-item"><div class="mc-sentence">7. Diese Krankheit __________ heute gut behandeln.</div>
+      <div class="mc-options">
+        <label><input type="radio" name="t5_7" value="a"> a) lässt sich</label>
+        <label><input type="radio" name="t5_7" value="b"> b) ist sich</label>
+        <label><input type="radio" name="t5_7" value="c"> c) wird sich</label>
+      </div></div>
+
+    <div class="mc-item"><div class="mc-sentence">8. Die Ergebnisse __________ nicht eindeutig interpretieren.</div>
+      <div class="mc-options">
+        <label><input type="radio" name="t5_8" value="a"> a) sind zu</label>
+        <label><input type="radio" name="t5_8" value="b"> b) lassen sich</label>
+        <label><input type="radio" name="t5_8" value="c"> c) werden sich</label>
+      </div></div>
+  </section>
+
+  <section class="task">
+    <div class="task-head"><span class="task-num">06</span><h2 class="task-title">Aufgabe 6 &ndash; Wissenschaft im Alltag</h2></div>
+    <p class="task-instr">Lies den Text und setze die Verben in der richtigen Form ein. Verwende Passiv oder eine passende Passiversatzform.</p>
+
+    <div class="cloze-text">
+      <p>Wissenschaft spielt in unserem Alltag eine wichtige Rolle. Viele technische Geräte
+      <span class="cloze-num">(1)</span> <input type="text" id="t6_1a" size="10"> in Forschungslaboren <input type="text" id="t6_1b" size="10">.
+      <em>(entwickeln)</em></p>
+
+      <p>Auch im Unterricht können Schülerinnen und Schüler selbst forschen. In vielen Schulen
+      <span class="cloze-num">(2)</span> <input type="text" id="t6_2a" size="10"> regelmäßig Experimente <input type="text" id="t6_2b" size="10">.
+      <em>(durchführen)</em></p>
+
+      <p>Die Ergebnisse eines Experiments
+      <span class="cloze-num">(3)</span> <input type="text" id="t6_3a" size="9"> <input type="text" id="t6_3b" size="9"> <input type="text" id="t6_3c" size="9">
+      <em>(müssen / dokumentieren)</em>, damit andere Personen sie nachvollziehen können.</p>
+
+      <p>Viele Experimente
+      <span class="cloze-num">(4)</span> <input type="text" id="t6_4a" size="9"> <input type="text" id="t6_4b" size="9"> <input type="text" id="t6_4c" size="9">
+      <em>(lassen / wiederholen)</em>, wenn die Bedingungen gleich bleiben.</p>
+
+      <p>Die Ergebnisse
+      <span class="cloze-num">(5)</span> <input type="text" id="t6_5a" size="9"> <input type="text" id="t6_5b" size="9"> <input type="text" id="t6_5c" size="9">
+      <em>(sein / vergleichen)</em> und anschließend diskutiert werden.</p>
+
+      <p>Besonders interessant ist, dass komplizierte wissenschaftliche Zusammenhänge heute oft auch für Kinder
+      <span class="cloze-num">(6)</span> <input type="text" id="t6_6a" size="9"> <input type="text" id="t6_6b" size="9"> <input type="text" id="t6_6c" size="9">
+      <em>(können / erklären)</em>.</p>
+
+      <p>Wissenschaftliche Erkenntnisse
+      <span class="cloze-num">(7)</span> <input type="text" id="t6_7a" size="10"> in Fachzeitschriften und im Internet <input type="text" id="t6_7b" size="10">.
+      <em>(veröffentlichen)</em></p>
+
+      <p>Aber nicht alle Informationen im Internet
+      <span class="cloze-num">(8)</span> <input type="text" id="t6_8a" size="9"> <input type="text" id="t6_8b" size="9"> <input type="text" id="t6_8c" size="9">
+      <em>(können / vertrauen)</em>.</p>
+
+      <p>Deshalb müssen wissenschaftliche Quellen immer kritisch
+      <span class="cloze-num">(9)</span> <input type="text" id="t6_9a" size="10"> <input type="text" id="t6_9b" size="10">.
+      <em>(prüfen)</em></p>
+    </div>
+  </section>
+
+  <div class="bar">
+    <button class="secondary" id="printBtn">Drucken / als PDF</button>
+  </div>
+</div>
+
+<script>
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+</script>
